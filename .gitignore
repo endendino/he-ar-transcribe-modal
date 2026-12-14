@@ -1,0 +1,8 @@
+.env
+*.env
+__pycache__/
+.venv/
+*.ogg
+*.mp3
+*.wav
+*.m4a
