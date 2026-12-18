@@ -44,6 +44,7 @@ PINNED = [
     "protobuf==7.35.1",
     "accelerate==1.14.0",
     "numpy==2.4.6",
+    "av==18.0.0",  # newer PyAV drops an argument faster-whisper 1.2.1 passes
     "huggingface_hub",
 ]
 
@@ -67,7 +68,8 @@ image = (
     # ctranslate2 4.x on GPU needs the CUDA 12 + cuDNN 9 runtime libraries.
     modal.Image.from_registry("nvidia/cuda:12.8.1-cudnn-runtime-ubuntu24.04", add_python="3.12")
     .entrypoint([])
-    .apt_install("ffmpeg", "libsndfile1")
+    # gcc: triton (used by torch for some GPU ops) compiles a small helper at run time.
+    .apt_install("ffmpeg", "libsndfile1", "gcc")
     .uv_pip_install(*PINNED)
     .env({"HF_HOME": HF_HOME})
     .run_function(_download_weights, secrets=[_hf_secret], timeout=30 * 60)
